@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>loml</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',Tahoma,sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#1a0033,#3d0066);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.hidden{display:none}
+
+.card{
+  width:92vw;
+  max-width:420px;
+  min-height:70vh;
+  max-height:85vh;
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(10px);
+  border-radius:28px;
+  padding:25px;
+  text-align:center;
+  overflow-y:auto;   /* WAJIB */
+}
+
+/* ===== TEXT ===== */
+p{
+  line-height:1.7;
+  margin-top:10px;
+}
+
+/* ===== BUTTON ===== */
+button{
+  background:#fff;
+  color:#6a0dad;
+  border:none;
+  padding:12px 20px;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+/* ===== HEART ===== */
+.heart{
+  font-size:2.3rem;
+  animation:pulse 1.2s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+}
+
+/* ===== STARS ===== */
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:#fff;
+  border-radius:50%;
+  animation:twinkle 2s infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.3}
+  50%{opacity:1}
+}
+
+/* ===== ENVELOPE ===== */
+.envelope{
+  width:240px;
+  height:160px;
+  margin:20px auto;
+  position:relative;
+  cursor:pointer;
+}
+.env-body{
+  background:#fff;
+  width:100%;
+  height:100%;
+  border-radius:0 0 15px 15px;
+}
+.env-top{
+  position:absolute;
+  inset:0;
+  background:#f1e6ff;
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+  transform-origin:top;
+  transition:1s;
+}
+.letter{
+  position:absolute;
+  width:90%;
+  left:5%;
+  bottom:10px;
+  background:#faf5ff;
+  color:#6a0dad;
+  padding:15px;
+  border-radius:10px;
+  opacity:0;
+  transform:translateY(60px);
+  transition:1s;
+}
+.envelope.open .env-top{transform:rotateX(180deg)}
+.envelope.open .letter{opacity:1;transform:translateY(-20px)}
+
+/* ===== TYPING (INI KUNCI SEMUANYA) ===== */
+.typing{
+  border-right:2px solid #fff;
+  padding-right:6px;
+  min-height:140px;
+  white-space:pre-wrap;   /* 🔥 WAJIB BIAR ENTER KE BACA */
+  text-align:left;
+}
+</style>
+</head>
+
+<body onclick="openFullscreen()">
+
+<div class="stars" id="stars"></div>
+
+<audio autoplay loop>
+  <source src="home.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <h2>💌</h2>
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="env-top"></div>
+    <div class="env-body"></div>
+    <div class="letter">haii princess（｡>‿‿<｡）🤍</div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+  <h1><span id="namaPacar"></span> </h1>
+  <div class="heart">♡</div>
+  <p>
+    terima kasih sudah hadir  
+    dan mau jadi bagian dari hidup aku.
+  </p>
+  <button onclick="go(3)">klik️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="page3">
+  <h1>inii dia pacar akhaa（｡>‿‿<｡） 📸</h1>
+  <img src="nayla2.jpg" style="width:100%;border-radius:15px"> <p>cantik ya?</p>
+  <button onclick="go(4)">klik</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card hidden" id="page4">
+  <h1>👫</h1>
+  <img src="ss1.jpg" style="width:100%;border-radius:15px">
+  <p>ini pas ditele,KANHEN BANGET</p>
+ <img src="ss2.jpg" style="width:100%;border-radius:15px">
+ <p>awal' pindah wa juga jaim bet</p>
+  <p>
+    jujur ya, aku ga pernah nyangka bisa sejauh ini sama kamu. walaupun kita cuma ketemu lewat tele pindah ke wa turun ke hati🤭, cuma suara, cuma chat, tapi rasanya nyata banget. kamu jadi bagian dari hari-hari aku, dari bangun bobo sampe mau bobo lagi. hal kecil kayak notif kamu aja udah cukup bikin aku happy.aku ga minta banyak. aku cuma berharap kita bisa sama sama terus, banyak huru hara tapi kita bisa lewatin sampe se lama ini,karna kuncinya kita masi sama sama mau. walaupun kadang capek, kadang salah paham, kadang jarak kerasa nyebelin, aku tetep pengen bertahan sama hubungan ini. aku ngerasa hubungan yg sekarang tu bener' hidup jir kerasa aja pacarannya hehe.kalau nanti ada hari di mana obrolan kita ga kaya biasanya, aku harap itu ga jadi alasan buat pergi. aku pengen kita tetep milih satu sama lain, bukan karena terpaksa, tapi karena emang pengen. karena dari awal, kamu bukan cuma tempat cerita, tapi rumah buat aku pulang.ntah nanti akhirnya gimana, aku cuma pengen kamu tau satu hal, selama kamu masih mau, aku juga bakal di sini. nemenin, nungguin, dan jaga rasa ini biar ga ilang gitu aja,asal ya aku ga cinta sendirian lah. hubungan virtual ini mungkin ga sempurna, dan mungkin diri kita juga ragu sama hubungan ini🤷‍♂️ tapi gaada yg tau hubungan kita bisa sejauh ini.
+  </p>
+  <button onclick="go(5)">klik</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="card hidden" id="page5">
+  <h1>my love (๑•ᴗ•๑)♡</h1>
+  <img src="nayla3.jpg"
+       onload="startTyping()"
+       style="width:100%;border-radius:15px;margin-bottom:10px">
+  <p id="typing" class="typing"></p>
+  <button onclick="go(6)">adalah pokonya 🔐</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="card hidden" id="page6">
+  <h1>mau tau aja atau mau tau banget?🔐</h1>
+  <input id="pass" type="password"
+    placeholder="•••••"
+    style="padding:12px;border-radius:30px;border:none;width:80%;text-align:center">
+  <button onclick="check()">klik</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="card hidden" id="page7">
+  <h1>(≚ᄌ≚)ℒℴѵℯ❤</h1>
+  <img src="nayla4.jpg" style="width:100%;border-radius:15px">
+  <p>
+    aku selalu jatuh cinta sama kamu setiap harinya,  
+    hari ini,  
+    besok,  
+    dan seterusnya 🤍
+  </p>
+</div>
+
+<script>
+/* ===== DATA ===== */
+const NAMA_PACAR = "sayangg";
+const PASSWORD_RAHASIA = "si cantik";
+
+document.getElementById("namaPacar").textContent = NAMA_PACAR;
+
+/* ===== PAGE ===== */
+const pages = [1,2,3,4,5,6,7];
+function go(n){
+  pages.forEach(p=>document.getElementById("page"+p).classList.add("hidden"));
+  document.getElementById("page"+n).classList.remove("hidden");
+}
+
+/* ===== ENVELOPE ===== */
+function openEnvelope(){
+  document.querySelector(".envelope").classList.add("open");
+  setTimeout(()=>go(2),1600);
+}
+
+/* ===== PASSWORD ===== */
+function check(){
+  if(pass.value.toLowerCase() === PASSWORD_RAHASIA.toLowerCase()){
+    go(7);
+  }else{
+    alert("salah ya?coba tanya si ganteng😅");
+  }
+}
+
+/* ===== FULLSCREEN ===== */
+function openFullscreen(){
+  document.documentElement.requestFullscreen?.();
+}
+
+/* ===== TYPING ===== */
+const text =
+`kamu bukan cuma pacarku,
+tapi rumah tempat aku pulang.aku ngerasa tenang kalo lagi sama kamu walaupun lewat hp🤷‍♂️,sama kamu aku bener' happy,terimakasi ya cantikuu? semoga kita punya banyak cara buat sama sama terus ya? i love u until whenever（｡>‿‿<｡）🤍
+makasi suda mau bertahan sama aku
+`;
+
+let i = 0;
+let interval;
+
+function startTyping(){
+  const el = document.getElementById("typing");
+  clearInterval(interval);
+  el.textContent = "";
+  i = 0;
+
+  interval = setInterval(()=>{
+    el.textContent += text[i];
+    i++;
+    if(i >= text.length) clearInterval(interval);
+  },60);
+}
+
+/* ===== STARS ===== */
+const stars = document.getElementById("stars");
+for(let i=0;i<120;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.style.top=Math.random()*100+"vh";
+  s.style.left=Math.random()*100+"vw";
+  stars.appendChild(s);
+}
+
+go(1);
+</script>
+
+</body>
+</html>
